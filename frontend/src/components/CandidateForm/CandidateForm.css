@@ -47,6 +47,7 @@
   flex-direction: column;
   gap: 4px;
   flex: 1;
+  margin-bottom: 1rem;
 }
 
 .form-group label {
@@ -75,10 +76,6 @@
 .form-row {
   display: flex;
   gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.form-group {
   margin-bottom: 1rem;
 }
 

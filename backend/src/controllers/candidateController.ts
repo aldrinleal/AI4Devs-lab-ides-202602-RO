@@ -6,8 +6,24 @@ export async function addCandidate(req: Request, res: Response): Promise<void> {
   try {
     const body = req.body as CandidateInput;
 
-    if (typeof body.education === 'string') body.education = JSON.parse(body.education);
-    if (typeof body.workExperience === 'string') body.workExperience = JSON.parse(body.workExperience);
+    try {
+      if (typeof body.education === 'string') body.education = JSON.parse(body.education);
+    } catch (e) {
+      if (e instanceof SyntaxError) {
+        res.status(400).json({ errors: ['Invalid JSON in education'] });
+        return;
+      }
+      throw e;
+    }
+    try {
+      if (typeof body.workExperience === 'string') body.workExperience = JSON.parse(body.workExperience);
+    } catch (e) {
+      if (e instanceof SyntaxError) {
+        res.status(400).json({ errors: ['Invalid JSON in workExperience'] });
+        return;
+      }
+      throw e;
+    }
 
     const errors = validateCandidate(body);
     if (errors.length > 0) {

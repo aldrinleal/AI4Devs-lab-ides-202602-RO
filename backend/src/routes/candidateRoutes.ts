@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { upload } from '../middleware/uploadMiddleware';
+import { upload, validateMagicBytes } from '../middleware/uploadMiddleware';
 import { addCandidate } from '../controllers/candidateController';
 
 const router = Router();
 
-router.post('/', upload.single('cv'), addCandidate);
+router.post('/', upload.single('cv'), validateMagicBytes, addCandidate);
 
 export default router;

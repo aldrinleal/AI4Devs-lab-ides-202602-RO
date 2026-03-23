@@ -5,6 +5,6 @@ services:
     image: postgres
     restart: always
     env_file:
-      - backend/.env
+      - backend/.env.local
     ports:
       - 5432:5432

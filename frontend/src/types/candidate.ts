@@ -1,25 +1,27 @@
 export interface EducationInput {
+  _id?: string;
   institution: string;
   degree: string;
-  fieldOfStudy: string;
+  fieldOfStudy?: string;
   startDate: string;
-  endDate: string;
+  endDate?: string;
 }
 
 export interface WorkExperienceInput {
+  _id?: string;
   company: string;
   position: string;
-  description: string;
+  description?: string;
   startDate: string;
-  endDate: string;
+  endDate?: string;
 }
 
 export interface CandidateFormData {
   firstName: string;
   lastName: string;
   email: string;
-  phone: string;
-  address: string;
+  phone?: string;
+  address?: string;
   education: EducationInput[];
   workExperience: WorkExperienceInput[];
   cv?: File;

@@ -7,6 +7,7 @@ interface Props {
 }
 
 const emptyEntry = (): WorkExperienceInput => ({
+  _id: crypto.randomUUID(),
   company: '',
   position: '',
   description: '',
@@ -27,27 +28,27 @@ export default function WorkExperienceSection({ entries, onChange }: Props) {
     <fieldset>
       <legend>Experiencia Laboral</legend>
       {entries.map((exp, i) => (
-        <div key={i} className="entry-block">
+        <div key={exp._id ?? i} className="entry-block">
           <div className="form-group">
-            <label>Empresa *</label>
-            <input value={exp.company} onChange={(e) => update(i, 'company', e.target.value)} />
+            <label htmlFor={`exp-${i}-company`}>Empresa *</label>
+            <input id={`exp-${i}-company`} value={exp.company} onChange={(e) => update(i, 'company', e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Cargo *</label>
-            <input value={exp.position} onChange={(e) => update(i, 'position', e.target.value)} />
+            <label htmlFor={`exp-${i}-position`}>Cargo *</label>
+            <input id={`exp-${i}-position`} value={exp.position} onChange={(e) => update(i, 'position', e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Descripción</label>
-            <textarea value={exp.description} onChange={(e) => update(i, 'description', e.target.value)} rows={3} />
+            <label htmlFor={`exp-${i}-description`}>Descripción</label>
+            <textarea id={`exp-${i}-description`} value={exp.description} onChange={(e) => update(i, 'description', e.target.value)} rows={3} />
           </div>
           <div className="form-row">
             <div className="form-group">
-              <label>Fecha inicio *</label>
-              <input type="date" value={exp.startDate} onChange={(e) => update(i, 'startDate', e.target.value)} />
+              <label htmlFor={`exp-${i}-startDate`}>Fecha inicio *</label>
+              <input id={`exp-${i}-startDate`} type="date" value={exp.startDate} onChange={(e) => update(i, 'startDate', e.target.value)} />
             </div>
             <div className="form-group">
-              <label>Fecha fin</label>
-              <input type="date" value={exp.endDate} onChange={(e) => update(i, 'endDate', e.target.value)} />
+              <label htmlFor={`exp-${i}-endDate`}>Fecha fin</label>
+              <input id={`exp-${i}-endDate`} type="date" value={exp.endDate} onChange={(e) => update(i, 'endDate', e.target.value)} />
             </div>
           </div>
           <button type="button" className="btn-remove" onClick={() => remove(i)}>Eliminar</button>

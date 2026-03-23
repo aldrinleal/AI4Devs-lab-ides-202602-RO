@@ -41,7 +41,14 @@ export function validateCandidate(data: CandidateInput): string[] {
     data.education.forEach((edu, i) => {
       if (!edu.institution?.trim()) errors.push(`education[${i}].institution es requerido`);
       if (!edu.degree?.trim()) errors.push(`education[${i}].degree es requerido`);
-      if (!edu.startDate) errors.push(`education[${i}].startDate es requerido`);
+      if (!edu.startDate) {
+        errors.push(`education[${i}].startDate es requerido`);
+      } else if (isNaN(Date.parse(edu.startDate))) {
+        errors.push(`education[${i}].startDate inválido`);
+      }
+      if (edu.endDate && isNaN(Date.parse(edu.endDate))) {
+        errors.push(`education[${i}].endDate inválido`);
+      }
     });
   }
 
@@ -49,7 +56,14 @@ export function validateCandidate(data: CandidateInput): string[] {
     data.workExperience.forEach((exp, i) => {
       if (!exp.company?.trim()) errors.push(`workExperience[${i}].company es requerido`);
       if (!exp.position?.trim()) errors.push(`workExperience[${i}].position es requerido`);
-      if (!exp.startDate) errors.push(`workExperience[${i}].startDate es requerido`);
+      if (!exp.startDate) {
+        errors.push(`workExperience[${i}].startDate es requerido`);
+      } else if (isNaN(Date.parse(exp.startDate))) {
+        errors.push(`workExperience[${i}].startDate inválido`);
+      }
+      if (exp.endDate && isNaN(Date.parse(exp.endDate))) {
+        errors.push(`workExperience[${i}].endDate inválido`);
+      }
     });
   }
 

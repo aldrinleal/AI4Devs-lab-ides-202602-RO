@@ -41,7 +41,7 @@ model Education {
   startDate    DateTime
   endDate      DateTime?
   candidateId  Int
-  candidate    Candidate @relation(fields: [candidateId], references: [id])
+  candidate    Candidate @relation(fields: [candidateId], references: [id], onDelete: Restrict)
 }
 
 model WorkExperience {
@@ -52,5 +52,5 @@ model WorkExperience {
   startDate   DateTime
   endDate     DateTime?
   candidateId Int
-  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Restrict)
 }

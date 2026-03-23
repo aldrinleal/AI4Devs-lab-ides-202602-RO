@@ -48,7 +48,7 @@ cd frontend && npx jest --testPathPattern="<filename>"
 
 **Backend** (`backend/src/index.ts`): Express app exported alongside the Prisma client instance — both are exported so test files can import them directly. Swagger dependencies are installed but not yet wired up.
 
-**Database** (`backend/prisma/schema.prisma`): Prisma ORM with PostgreSQL. The schema currently has a single `User` model. Connection string is read from `backend/.env` (also hardcoded in `docker-compose.yml` — credentials: `LTIdbUser / D1ymf8wyQEGthFR1E9xhCq`, database: `LTIdb`, port 5432).
+**Database** (`backend/prisma/schema.prisma`): Prisma ORM with PostgreSQL. Connection string is read from `backend/.env.local` via the `DATABASE_URL` environment variable. Required variables (see `backend/.env.template`): `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_PORT`. The `docker-compose.yml` reads from `backend/.env.local` as well.
 
 **Frontend** (`frontend/src/`): Standard Create React App + TypeScript scaffold. Tests live in `src/tests/`.
 

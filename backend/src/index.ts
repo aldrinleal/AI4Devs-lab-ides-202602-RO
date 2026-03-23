@@ -13,7 +13,21 @@ export default prisma;
 
 const port = 3010;
 
-app.use(cors());
+const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS
+  ? process.env.CORS_ALLOWED_ORIGINS.split(',').map((o) => o.trim())
+  : ['http://localhost:3000'];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+  }),
+);
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -25,7 +39,11 @@ app.use('/candidates', candidateRoutes);
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error(err.stack);
   res.type('text/plain');
-  res.status(500).send('Something broke!');
+  if (err.name === 'MulterError' || err.code === 'LIMIT_FILE_SIZE' || err.code === 'INVALID_FILE_TYPE') {
+    res.status(400).send(err.message);
+  } else {
+    res.status(500).send('Something broke!');
+  }
 });
 
 app.listen(port, () => {

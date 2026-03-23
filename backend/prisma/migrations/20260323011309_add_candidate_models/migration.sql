@@ -54,6 +54,12 @@ CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 -- CreateIndex
 CREATE UNIQUE INDEX "Candidate_email_key" ON "Candidate"("email");
 
+-- CreateIndex
+CREATE INDEX "Education_candidateId_idx" ON "Education"("candidateId");
+
+-- CreateIndex
+CREATE INDEX "WorkExperience_candidateId_idx" ON "WorkExperience"("candidateId");
+
 -- AddForeignKey
 ALTER TABLE "Education" ADD CONSTRAINT "Education_candidateId_fkey" FOREIGN KEY ("candidateId") REFERENCES "Candidate"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
