@@ -4,9 +4,7 @@ services:
   db:
     image: postgres
     restart: always
-    environment:
-      POSTGRES_PASSWORD: D1ymf8wyQEGthFR1E9xhCq
-      POSTGRES_USER: LTIdbUser
-      POSTGRES_DB: LTIdb
+    env_file:
+      - backend/.env
     ports:
       - 5432:5432

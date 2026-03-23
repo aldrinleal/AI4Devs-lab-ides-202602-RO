@@ -1,24 +1,23 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import CandidateForm from './components/CandidateForm/CandidateForm';
 import './App.css';
 
 function App() {
+  const [showForm, setShowForm] = useState(false);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header className="dashboard-header">
+        <h1>LTI - Sistema de Seguimiento de Talento</h1>
       </header>
+      <main className="dashboard-main">
+        <div className="dashboard-actions">
+          <button className="btn-add-candidate" onClick={() => setShowForm(true)}>
+            + Añadir Candidato
+          </button>
+        </div>
+      </main>
+      {showForm && <CandidateForm onClose={() => setShowForm(false)} />}
     </div>
   );
 }
